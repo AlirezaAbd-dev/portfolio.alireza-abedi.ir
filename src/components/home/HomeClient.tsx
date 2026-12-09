@@ -15,14 +15,16 @@ export default function HomeClient() {
       <CanvasParticles />
 
       {/* Floating Animated Emerald & Violet Aurora Mesh Orbs */}
-      <div className="absolute top-10 -right-20 w-[480px] h-[480px] bg-gradient-to-br from-emerald-500/15 via-teal-500/10 to-transparent rounded-full blur-[100px] pointer-events-none animate-aurora" />
-      <div className="absolute bottom-10 -left-20 w-[450px] h-[450px] bg-gradient-to-tr from-violet-500/15 via-purple-500/10 to-transparent rounded-full blur-[100px] pointer-events-none animate-aurora-reverse" />
-      <div className="absolute top-1/2 left-1/3 w-[300px] h-[300px] bg-amber-500/10 rounded-full blur-[80px] pointer-events-none animate-float" />
+      <div className="fixed inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+        <div className="absolute top-10 -right-20 w-[480px] h-[480px] bg-gradient-to-br from-emerald-500/15 via-teal-500/10 to-transparent rounded-full blur-[100px] animate-aurora" />
+        <div className="absolute bottom-10 -left-20 w-[450px] h-[450px] bg-gradient-to-tr from-violet-500/15 via-purple-500/10 to-transparent rounded-full blur-[100px] animate-aurora-reverse" />
+        <div className="absolute top-1/2 left-1/3 w-[300px] h-[300px] bg-amber-500/10 rounded-full blur-[80px] animate-float" />
+      </div>
 
       {/* Hero Content Container */}
-      <div className="relative z-10 max-w-3xl w-full text-center flex flex-col items-center animate-slide-up">
+      <div className="relative z-10 max-w-3xl w-full text-center flex flex-col items-center">
         {/* Welcome Tag with Sonar Glow */}
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs md:text-sm font-bold bg-white/90 dark:bg-zinc-900/90 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 mb-6 shadow-lg shadow-emerald-500/10 backdrop-blur-xl animate-float">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs md:text-sm font-bold bg-white/90 dark:bg-zinc-900/90 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 mb-6 shadow-lg shadow-emerald-500/10 backdrop-blur-xl animate-float">
           <span className="relative flex h-2.5 w-2.5">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
             <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
@@ -38,7 +40,7 @@ export default function HomeClient() {
 
         {/* Description Bio from Resume */}
         <p className="mt-6 text-sm md:text-base text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
-          مهندس نرم‌افزار با <strong className="text-emerald-600 dark:text-emerald-400 font-bold">۳.۵ سال تجربه حرفه‌ای</strong> در طراحی و توسعه برنامه‌های تحت وب مدرن (Next.js، React، NestJS، ASP.NET Core). در حال حاضر به عنوان <strong className="text-zinc-900 dark:text-white font-bold">لید تیم فرانت‌اند</strong>، هدایت پروژه‌ها، توسعه سرویس‌های مقیاس‌پذیر و معماری تمیز را بر عهده دارم.
+          مهندس نرم‌افزار با <strong className="text-emerald-700 dark:text-emerald-400 font-bold">۳.۵ سال تجربه حرفه‌ای</strong> در طراحی و توسعه برنامه‌های تحت وب مدرن (Next.js، React، NestJS، ASP.NET Core). در حال حاضر به عنوان <strong className="text-zinc-900 dark:text-white font-bold">لید تیم فرانت‌اند</strong>، هدایت پروژه‌ها، توسعه سرویس‌های مقیاس‌پذیر و معماری تمیز را بر عهده دارم.
         </p>
 
         {/* CTA Action Buttons with Glow Effects */}
@@ -79,7 +81,7 @@ export default function HomeClient() {
                 <Award className="w-5 h-5" />
               </div>
               <div className="text-right">
-                <h3 className="text-xs font-black text-zinc-900 dark:text-white">لید تیم فرانت‌اند</h3>
+                <h2 className="text-xs font-black text-zinc-900 dark:text-white">لید تیم فرانت‌اند</h2>
                 <p className="text-[11px] text-zinc-500 dark:text-zinc-400">ارتقا بر اساس سرعت و کیفیت</p>
               </div>
             </div>
@@ -95,7 +97,7 @@ export default function HomeClient() {
                 <Zap className="w-5 h-5" />
               </div>
               <div className="text-right">
-                <h3 className="text-xs font-black text-zinc-900 dark:text-white">۱۰+ پروژه موفق</h3>
+                <h2 className="text-xs font-black text-zinc-900 dark:text-white">۱۰+ پروژه موفق</h2>
                 <p className="text-[11px] text-zinc-500 dark:text-zinc-400">تحویل به موقع در محیط شرکتی</p>
               </div>
             </div>
@@ -110,7 +112,7 @@ export default function HomeClient() {
                 <Code2 className="w-5 h-5" />
               </div>
               <div className="text-right">
-                <h3 className="text-xs font-black text-zinc-900 dark:text-white">معماری تمیز و DDD</h3>
+                <h2 className="text-xs font-black text-zinc-900 dark:text-white">معماری تمیز و DDD</h2>
                 <p className="text-[11px] text-zinc-500 dark:text-zinc-400">توسعه ماژولار و مقیاس‌پذیر</p>
               </div>
             </div>

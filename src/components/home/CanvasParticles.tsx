@@ -45,8 +45,8 @@ export default function CanvasParticles() {
     if (!ctx) return;
 
     let animationFrameId: number;
-    let width = (canvas.width = canvas.parentElement?.clientWidth || window.innerWidth);
-    let height = (canvas.height = canvas.parentElement?.clientHeight || window.innerHeight);
+    let width = 0;
+    let height = 0;
 
     const handleResize = () => {
       if (!canvas || !canvas.parentElement) return;
@@ -61,22 +61,7 @@ export default function CanvasParticles() {
       ? ["#10b981", "#8b5cf6", "#f59e0b", "#06b6d4", "#ec4899"]
       : ["#059669", "#7c3aed", "#d97706", "#0891b2", "#db2777"];
 
-    // Initialize interactive particles
-    const particleCount = Math.min(Math.floor((width * height) / 9000), 95);
-    const particles: Particle[] = Array.from({ length: particleCount }, () => {
-      const radius = Math.random() * 2.5 + 1;
-      return {
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.9,
-        vy: (Math.random() - 0.5) * 0.9,
-        radius,
-        baseRadius: radius,
-        alpha: Math.random() * 0.7 + 0.3,
-        color: palette[Math.floor(Math.random() * palette.length)],
-        pulseSpeed: Math.random() * 0.02 + 0.01,
-      };
-    });
+    const particles: Particle[] = [];
 
     const shockwaves: Shockwave[] = [];
     const meteors: Meteor[] = [];
@@ -265,7 +250,25 @@ export default function CanvasParticles() {
       animationFrameId = requestAnimationFrame(render);
     };
 
-    render();
+    animationFrameId = requestAnimationFrame(() => {
+      handleResize();
+      const particleCount = Math.min(Math.floor((width * height) / 9000), 95);
+      for (let i = 0; i < particleCount; i++) {
+        const radius = Math.random() * 2.5 + 1;
+        particles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.9,
+          vy: (Math.random() - 0.5) * 0.9,
+          radius,
+          baseRadius: radius,
+          alpha: Math.random() * 0.7 + 0.3,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          pulseSpeed: Math.random() * 0.02 + 0.01,
+        });
+      }
+      render();
+    });
 
     return () => {
       cancelAnimationFrame(animationFrameId);

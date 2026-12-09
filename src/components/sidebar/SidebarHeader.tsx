@@ -50,7 +50,7 @@ export default function SidebarHeader() {
     <div className="flex flex-col items-center w-full px-4 pt-5 pb-3">
       {/* Top action row */}
       <div className="w-full flex justify-between items-center mb-4">
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 shadow-sm">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 shadow-sm">
           <span className="relative flex h-2 w-2">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
@@ -79,7 +79,7 @@ export default function SidebarHeader() {
       <h1 className="text-xl font-extrabold tracking-tight text-zinc-900 dark:text-white mt-1">
         علیرضا عابدی
       </h1>
-      <p className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 mt-1">
+      <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 mt-1">
         لید تیم فرانت‌اند & توسعه‌دهنده فول‌استک
       </p>
 

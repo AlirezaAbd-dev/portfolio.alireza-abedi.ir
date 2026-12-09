@@ -11,7 +11,7 @@
     url("../fonts/Vazir.ttf") format("truetype");
   font-weight: 100 900;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 
 @font-face {
@@ -23,7 +23,7 @@
     url("../fonts/Roboto-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 
 @layer base {
@@ -201,10 +201,12 @@
 }
 
 .animate-aurora {
+  will-change: transform;
   animation: auroraMove 18s ease-in-out infinite;
 }
 
 .animate-aurora-reverse {
+  will-change: transform;
   animation: auroraMove 24s ease-in-out infinite reverse;
 }
 
