@@ -1,12 +1,16 @@
 "use client";
 import React from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { FolderGit2, Mail, User, Code2, Zap, Award } from "lucide-react";
 import HomeTitle from "./HomeTitle";
 import HomeSubtitle from "./HomeSubtitle";
-import CanvasParticles from "./CanvasParticles";
 import SpotlightCard from "../ui/SpotlightCard";
 import BorderBeam from "../ui/BorderBeam";
+
+const CanvasParticles = dynamic(() => import("./CanvasParticles"), {
+  ssr: false,
+});
 
 export default function HomeClient() {
   return (
